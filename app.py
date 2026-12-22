@@ -2,6 +2,7 @@
 import gradio as gr
 import joblib
 import pandas as pd
+import os
 
 # ============================================================
 # 1. LOAD THE TRAINED MODEL
@@ -135,4 +136,7 @@ dashboard = gr.Interface(
 # ============================================================
 
 if __name__ == "__main__":
-    dashboard.launch()
+    dashboard.launch(
+        server_name="0.0.0.0",
+        server_port=int(os.environ.get("PORT", 10000))
+    )
